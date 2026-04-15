@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inventario The Dims</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="contenedor">
+        <h1>Inventario de Insumos</h1>
+        
+        <div id="mensaje-error" class="alerta" style="display: none;"></div>
+
+        <div class="filtros">
+            <input type="text" id="buscador" placeholder="🔍 Buscar por nombre o categoría...">
+        </div>
+
+        <div class="formulario-creacion">
+            <h3>Crear Nuevo Insumo</h3>
+            <form id="form-crear">
+                <input type="text" id="nombre" placeholder="Nombre" required>
+                <input type="text" id="categoria" placeholder="Categoría" required>
+                <input type="number" id="precio" placeholder="Precio" step="0.01" min="0" required>
+                <input type="number" id="stock" placeholder="Stock" min="0" required>
+                <button type="submit">Guardar</button>
+            </form>
+        </div>
+
+        <table id="tabla-insumos">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Nombre</th>
+                    <th>Categoría</th>
+                    <th>Precio</th>
+                    <th>Stock</th>
+                    <th>Estado</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody id="tabla-body">
+                </tbody>
+        </table>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
