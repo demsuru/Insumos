@@ -60,11 +60,7 @@ function pintarTabla(listaA_Pintar) {
             if (insumo.activo) {
                 botonEstado = `<button class="btn-desactivar" onclick="desactivarInsumo(${insumo.id})">Desactivar</button>`;
             } else {
-                if (insumo.stock > 1) {
-                    botonEstado = `<button class="btn-reactivar" onclick="reactivarInsumo(${insumo.id})">Reactivar</button>`;
-                } else {
-                    botonEstado = `<b>Sin stock</b>`;
-                }
+                botonEstado = `<button class="btn-reactivar" onclick="reactivarInsumo(${insumo.id})">Reactivar</button>`;
             }
 
             // Pintamos la fila normal con el botón Editar y el botón de estado correspondiente
@@ -85,6 +81,16 @@ function pintarTabla(listaA_Pintar) {
             tbody.insertAdjacentHTML('beforeend', filaNormal);
         }
     }
+}
+
+function activarEdicion(id) {
+    editandoId = id;
+    cargarInsumos();
+}
+
+function cancelarEdicion() {
+    editandoId = null;
+    cargarInsumos();
 }
 
 // Recolecta los datos de las cajas, hace el PUT al backend y apaga el modo edición
@@ -138,11 +144,21 @@ async function desactivarInsumo(id) {
 }
 
 async function reactivarInsumo(id) {
-    const estaSeguro = confirm('¿Estás seguro de reactivar este insumo?');
-    if (!estaSeguro) return;
-
     try {
-        // Hacemos un PUT enviando solo el campo "activo"
+        const responseVer = await fetch(`${URL_API}/${id}`);
+        if (!responseVer.ok) {
+            throw new Error('No se pudo verificar el insumo.');
+        }
+
+        const insumo = await responseVer.json();
+        if (insumo.stock === 0) {
+            alert('No es posible reactivar un producto con stock 0.');
+            return;
+        }
+
+        const estaSeguro = confirm('¿Estás seguro de reactivar este insumo?');
+        if (!estaSeguro) return;
+
         const respuesta = await fetch(`${URL_API}/${id}`, {
             method: 'PUT',
             headers: { 'Content-Type': 'application/json' },

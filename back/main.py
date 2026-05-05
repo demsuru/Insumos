@@ -24,7 +24,7 @@ def get_db():
     try: 
         yield db
     finally:
-        db.close
+        db.close()
 
 
 @app.get("/insumos", response_model=List[schemas.Insumo])
@@ -93,7 +93,8 @@ def update_insumo(id: int, insumo_actualizado: schemas.InsumoUpdate, db: Session
     for key, value in datos_nuevos.items():
         setattr(insumo_db, key, value)
 
-    if insumo_db.stock == 0:
+    # Solo forzamos inactivo cuando stock se queda en 0 y no se pidió explícitamente cambiar activo.
+    if 'activo' not in datos_nuevos and insumo_db.stock == 0:
         insumo_db.activo = False
 
     db.commit()
@@ -109,7 +110,6 @@ def eliminar_insumo(id: int, db: Session = Depends(get_db)):
         raise HTTPException(status_code=404, detail='El insumo no existe')
     
     insumo_db.activo = False
-    insumo_db.stock = 0
 
     db.commit()
 
